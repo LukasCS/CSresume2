@@ -5,6 +5,7 @@ import fs from "node:fs";
 const CONTACT = {
   name: "Lukas Brkovic Leighton",
   email: "lukas.brkovicleighton@snhu.edu",
+  phone: "+56 9 4226 3037",
   github: "github.com/LukasCS",
   linkedin: "linkedin.com/in/lukas-brkovic-99357b278",
   site: "aetherseed.duckdns.org",
@@ -182,7 +183,7 @@ const page = (roleTitle, summary, skills, projects) => `<!DOCTYPE html>
 </style></head><body>
 <h1>${CONTACT.name}</h1>
 <div class="role">${roleTitle}</div>
-<div class="contact">${CONTACT.email} · <a href="https://${CONTACT.github}">${CONTACT.github}</a> · <a href="https://www.${CONTACT.linkedin}">${CONTACT.linkedin}</a> · live project: <a href="https://${CONTACT.site}">${CONTACT.site}</a><br/>${CONTACT.line}</div>
+<div class="contact">${CONTACT.email} · ${CONTACT.phone} · <a href="https://${CONTACT.github}">${CONTACT.github}</a> · <a href="https://www.${CONTACT.linkedin}">${CONTACT.linkedin}</a> · live project: <a href="https://${CONTACT.site}">${CONTACT.site}</a><br/>${CONTACT.line}</div>
 <h2>Summary</h2><p class="sum">${summary}</p>
 <h2>Skills</h2><div class="skills">${skills.map(s => `<span>${s}</span>`).join("")}</div>
 <h2>Projects</h2>
