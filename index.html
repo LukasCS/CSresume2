@@ -132,7 +132,7 @@ footer .big span{background:var(--grad);-webkit-background-clip:text;background-
   </div>
   <div class="btns">
     <a class="btn primary" href="https://aetherseed.duckdns.org" target="_blank">▶ Play my live MMORPG</a>
-    <a class="btn" href="https://github.com/LukasCS" target="_blank">GitHub — 91 public repos</a>
+    <a class="btn" href="https://github.com/LukasCS" target="_blank">GitHub — 95 public repos</a>
     <a class="btn" href="https://www.linkedin.com/in/lukas-brkovic-99357b278" target="_blank">LinkedIn</a>
     <a class="btn" href="#resumes">Resumes ↓</a>
   </div>
@@ -326,10 +326,13 @@ function show(i) { shots[cur].classList.remove("on"); dots.children[cur].classLi
   cur = i; shots[cur].classList.add("on"); dots.children[cur].classList.add("on"); cap.textContent = caps[i]; }
 
 /* ================= repos ================= */
-const LC = { PowerShell:"#012456", TypeScript:"#3178c6", JavaScript:"#f1e05a", "C++":"#f34b7d", Java:"#b07219", HTML:"#e34c26", "C#":"#178600", "Jupyter Notebook":"#DA5B0B", Python:"#3572A5" };
+const LC = { PowerShell:"#012456", Cuda:"#3A4E3A", TypeScript:"#3178c6", JavaScript:"#f1e05a", "C++":"#f34b7d", Java:"#b07219", HTML:"#e34c26", "C#":"#178600", "Jupyter Notebook":"#DA5B0B", Python:"#3572A5" };
 const repos = [
   { n:"aetherseed", d:"The flagship: live 3D browser MMORPG — authoritative server, prediction netcode, AI content pipeline, CI test bots. Playable at aetherseed.duckdns.org.", l:"TypeScript", v:"private", live:"https://aetherseed.duckdns.org" },
   { n:"showcase", d:"The hub of the Found Skills projects: one page per project with its live demo, its checks and its screenshots.", l:"TypeScript", v:"public", live:"https://lukascs.github.io/showcase/" },
+  { n:"tinydreamer", d:"A diffusion model trained from scratch on an RTX 5090 that draws 32x32 pixel-art monsters; 0 copies of its 50,000 training pictures.", l:"Python", v:"public", live:"https://lukascs.github.io/tinydreamer/" },
+  { n:"chileno-lm", d:"LoRA fine-tune of Qwen2.5-1.5B that rewrites neutral Spanish as Chilean Spanish; chrF 45.1 to 83.7 on 83 held-out sentences.", l:"Python", v:"public", live:"https://lukascs.github.io/chileno-lm/" },
+  { n:"galaxy", d:"N-body star simulation in C++ with CUDA and OpenMP: 1,048,576 stars in 1.219 s per step on the GPU.", l:"Cuda", v:"public", live:"https://lukascs.github.io/galaxy/" },
   { n:"eval-arena", d:"The same 40 tasks to several LLMs through the Anthropic and OpenAI SDKs: graded by code, timed, and voted on blind with Elo.", l:"Python", v:"public", live:"https://lukascs.github.io/eval-arena/" },
   { n:"honeypot-chile", d:"SSH, Telnet and web honeypot with 18 Sigma rules mapped to MITRE ATT&CK, checked against nine simulated attackers and in Elasticsearch.", l:"Python", v:"public", live:"https://lukascs.github.io/honeypot-chile/" },
   { n:"iam-escape-room", d:"Six broken AWS IAM levels built with Terraform: an exploit, a fix and a scanner rule for each.", l:"Python", v:"public", live:"https://lukascs.github.io/iam-escape-room/" },
