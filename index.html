@@ -132,7 +132,7 @@ footer .big span{background:var(--grad);-webkit-background-clip:text;background-
   </div>
   <div class="btns">
     <a class="btn primary" href="https://aetherseed.duckdns.org" target="_blank">▶ Play my live MMORPG</a>
-    <a class="btn" href="https://github.com/LukasCS" target="_blank">GitHub — 22 repos</a>
+    <a class="btn" href="https://github.com/LukasCS" target="_blank">GitHub — 91 public repos</a>
     <a class="btn" href="https://www.linkedin.com/in/lukas-brkovic-99357b278" target="_blank">LinkedIn</a>
     <a class="btn" href="#resumes">Resumes ↓</a>
   </div>
@@ -202,7 +202,7 @@ footer .big span{background:var(--grad);-webkit-background-clip:text;background-
 
 <section id="work" class="wrap">
   <div class="reveal"><h2>All the <span class="grad">work</span></h2>
-  <p class="sub">Every repository on my GitHub — coursework, personal builds, and production. Private repos available on request in interviews.</p></div>
+  <p class="sub">Production, coursework and the newest portfolio projects, each with a live page. The full set of 61 portfolio projects is on the <a href="https://lukascs.github.io/showcase/" target="_blank">showcase site</a>. Private repos available on request in interviews.</p></div>
   <div class="grid" id="repos"></div>
 </section>
 
@@ -326,9 +326,20 @@ function show(i) { shots[cur].classList.remove("on"); dots.children[cur].classLi
   cur = i; shots[cur].classList.add("on"); dots.children[cur].classList.add("on"); cap.textContent = caps[i]; }
 
 /* ================= repos ================= */
-const LC = { TypeScript:"#3178c6", JavaScript:"#f1e05a", "C++":"#f34b7d", Java:"#b07219", HTML:"#e34c26", "C#":"#178600", "Jupyter Notebook":"#DA5B0B", Python:"#3572A5" };
+const LC = { PowerShell:"#012456", TypeScript:"#3178c6", JavaScript:"#f1e05a", "C++":"#f34b7d", Java:"#b07219", HTML:"#e34c26", "C#":"#178600", "Jupyter Notebook":"#DA5B0B", Python:"#3572A5" };
 const repos = [
   { n:"aetherseed", d:"The flagship: live 3D browser MMORPG — authoritative server, prediction netcode, AI content pipeline, CI test bots. Playable at aetherseed.duckdns.org.", l:"TypeScript", v:"private", live:"https://aetherseed.duckdns.org" },
+  { n:"showcase", d:"The hub of the Found Skills projects: one page per project with its live demo, its checks and its screenshots.", l:"TypeScript", v:"public", live:"https://lukascs.github.io/showcase/" },
+  { n:"eval-arena", d:"The same 40 tasks to several LLMs through the Anthropic and OpenAI SDKs: graded by code, timed, and voted on blind with Elo.", l:"Python", v:"public", live:"https://lukascs.github.io/eval-arena/" },
+  { n:"honeypot-chile", d:"SSH, Telnet and web honeypot with 18 Sigma rules mapped to MITRE ATT&CK, checked against nine simulated attackers and in Elasticsearch.", l:"Python", v:"public", live:"https://lukascs.github.io/honeypot-chile/" },
+  { n:"iam-escape-room", d:"Six broken AWS IAM levels built with Terraform: an exploit, a fix and a scanner rule for each.", l:"Python", v:"public", live:"https://lukascs.github.io/iam-escape-room/" },
+  { n:"terremoto", d:"Serverless earthquake alerter for Chile: Lambda, S3, EventBridge and Terraform, checked on LocalStack.", l:"Python", v:"public", live:"https://lukascs.github.io/terremoto/" },
+  { n:"patch-notes-search", d:"Typo-tolerant search over 22 years of open-source game patch notes on Elasticsearch and OpenSearch.", l:"Python", v:"public", live:"https://lukascs.github.io/patch-notes-search/" },
+  { n:"jobatlas", d:"Tech job postings as a map searched by meaning: Qdrant vector search, embeddings in the browser.", l:"Python", v:"public", live:"https://lukascs.github.io/jobatlas/" },
+  { n:"lakehouse-of-loot", d:"Bronze, silver and gold Delta Lake tables over dirty game logs, and a Spark MLlib model that finds bots.", l:"Python", v:"public", live:"https://lukascs.github.io/lakehouse-of-loot/" },
+  { n:"every-chess-move", d:"Spark reads every game and move of a real Lichess month and counts what happens.", l:"Python", v:"public", live:"https://lukascs.github.io/every-chess-move/" },
+  { n:"github-archaeology", d:"BigQuery SQL over GH Archive, tested on DuckDB over two real days of GitHub events.", l:"Python", v:"public", live:"https://lukascs.github.io/github-archaeology/" },
+  { n:"tiny-corp", d:"A small Active Directory lab built by PowerShell, with an attack and defense write-up and Pester tests.", l:"PowerShell", v:"public", live:"https://lukascs.github.io/tiny-corp/" },
   { n:"cs465-fullstack", d:"Full-stack travel app with the MEAN stack — Express REST API, Angular admin SPA, MongoDB, JWT auth (CS-465).", l:"HTML", v:"private" },
   { n:"CompGraphicAndVisualization", d:"3D OpenGL scene in C++ — Phong lighting, textured objects, interactive camera navigation (CS-330).", l:"C++", v:"public" },
   { n:"Software-Testing-Automation-and-Quality-Assurance", d:"JUnit test suites, requirement-driven unit testing and QA strategy portfolio (CS-320).", l:"Java", v:"private" },

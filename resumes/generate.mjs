@@ -98,6 +98,81 @@ const P = {
     sub: "JavaScript · Canvas",
     bullets: ["Canvas game loops, collision detection, input handling — no frameworks."],
   },
+  evalArena: {
+    title: "Eval Arena — LLM evaluation through the Anthropic and OpenAI SDKs",
+    sub: "Python · Anthropic SDK · OpenAI SDK · Ollama — lukascs.github.io/eval-arena",
+    bullets: [
+      "One provider interface over both SDKs with streaming and token counts; 40 code-graded tasks on 4 local models gave identical grades through both SDKs on all 160 answers.",
+      "Moving the run from a 4-core CPU to an RTX 5090 cut the median answer from 0.80-2.08 s to 0.11-0.12 s; blind pairwise vote with Elo, 15 of 15 end-to-end checks.",
+    ],
+  },
+  jobatlas: {
+    title: "JobAtlas — job postings searched by meaning",
+    sub: "Python · Qdrant · embeddings · JavaScript — lukascs.github.io/jobatlas",
+    bullets: [
+      "Semantic search over 596 real postings: precision at 10 of 0.76 with multilingual MiniLM against 0.34 for BM25; 2.60 ms median Qdrant search.",
+      "Ported the tokenizer and embedder to the browser (618 of 618 token matches) so the static page searches with no server.",
+    ],
+  },
+  patchNotes: {
+    title: "Patch Notes Search — typo-tolerant search over 22 years of patch notes",
+    sub: "Elasticsearch 9 · OpenSearch 2 · Python · Docker — lukascs.github.io/patch-notes-search",
+    bullets: [
+      "Indexed 16,691 entries on both engines with one code base; the right word reached the top 10 for 23 of 24 misspelled searches against 1 of 24 without typo tolerance.",
+      "6 ms median search over 1,200 searches; CI runs every check on both engines.",
+    ],
+  },
+  iam: {
+    title: "IAM Escape Room — broken AWS IAM levels, exploits, fixes and a scanner",
+    sub: "Terraform · AWS IAM · Python · boto3 · moto — lukascs.github.io/iam-escape-room",
+    bullets: [
+      "Six misconfigured IAM levels in Terraform with a privilege-escalation exploit each: 6 of 6 escaped before the fix, 6 of 6 stopped after; policy scanner 6 findings before, 0 after.",
+      "One-command cycle (build, scan, exploit, fix, re-check), 30 of 30 checks; cut the Windows run from 506 s to 25 s by tracing IPv6-first localhost resolution.",
+    ],
+  },
+  terremoto: {
+    title: "Terremoto — serverless earthquake alerter for Chile",
+    sub: "AWS Lambda · S3 · EventBridge · Terraform · LocalStack — lukascs.github.io/terremoto",
+    bullets: [
+      "Scheduled Lambda reads the live USGS feed and writes Spanish alerts without repeats; 15 Terraform resources with a least-privilege role, 11 of 11 checks on LocalStack.",
+      "LLM summaries moved from CPU to an RTX 5090 (44.1 s to 1.3 s each); an output audit kept the template as default.",
+    ],
+  },
+  tinyCorp: {
+    title: "Tiny Corp — Active Directory lab built by PowerShell",
+    sub: "PowerShell · Pester · Active Directory · MITRE ATT&CK — lukascs.github.io/tiny-corp",
+    bullets: [
+      "Plans an AD forest (22 people, AGDLP groups, separate tier 0 admins) with 14 Pester tests, and a write-up chaining 4 misconfigurations from a normal user to Domain Admin with each fix.",
+    ],
+  },
+  honeypot: {
+    title: "Honeypot Chile — Sigma detection rules mapped to MITRE ATT&CK",
+    sub: "Python · Sigma · pySigma · Elasticsearch · Docker — lukascs.github.io/honeypot-chile",
+    bullets: [
+      "18 Sigma rules over 14 ATT&CK techniques: 9 of 9 simulated attackers set off exactly their rules, 0 false alerts; ES|QL in Elasticsearch 9.5.7 agreed on 16 of 16 rules.",
+    ],
+  },
+  lakehouse: {
+    title: "Lakehouse of Loot — Delta Lake medallion pipeline and bot detection",
+    sub: "PySpark · Delta Lake · Spark MLlib — lukascs.github.io/lakehouse-of-loot",
+    bullets: [
+      "Bronze, silver and gold Delta tables over 3.2 million dirty log lines: 3,166,873 unique events, every broken line in rejects, idempotent MERGE; a Spark MLlib random forest found 31 of 34 planted bots from timing alone, against 18 for a hand-written rule.",
+    ],
+  },
+  chess: {
+    title: "Every Chess Move — Spark over the Lichess database",
+    sub: "PySpark · Python · python-chess — lukascs.github.io/every-chess-move",
+    bullets: [
+      "Parallel PGN reader: 121,332 real games and 8,155,187 moves in 11.7 s; an independent recount matched 9 of 9 statistic groups.",
+    ],
+  },
+  archaeology: {
+    title: "GitHub Archaeology — BigQuery SQL over GH Archive",
+    sub: "BigQuery SQL · DuckDB · sqlglot · Python — lukascs.github.io/github-archaeology",
+    bullets: [
+      "7 BigQuery Standard SQL queries (JSON, UNNEST, window functions, QUALIFY) run unchanged on DuckDB over 9,925,745 real events (5.05 GB); recount matched 6 of 6 groups.",
+    ],
+  },
 };
 
 // AetherSeed bullets per flavor
@@ -119,11 +194,11 @@ const ROLES = [
   ["fullstack", "Full-Stack Developer",
     "Full-stack developer who shipped a live multiplayer game as a one-person team — client, server, database, auth, and deploy. Equally fast with AI-augmented workflows (expert with Claude) and hand-written code.",
     ["TypeScript/JavaScript", "Node.js + Express", "MongoDB / Atlas", "Angular (MEAN)", "REST + WebSockets", "JWT / Google OAuth", "three.js", "Git, Linux"],
-    [P.aether([A.fullstack, A.netcode, A.testing]), P.mean, P.dash, P.node, P.client]],
+    [P.aether([A.fullstack, A.netcode, A.testing]), P.jobatlas, P.mean, P.dash, P.node, P.client]],
   ["backend", "Backend Engineer",
     "Backend engineer focused on real-time systems: authoritative game server at 30 Hz, WebSocket protocols, persistence layers, and automated protocol testing. Comfortable owning a Linux box end to end.",
-    ["Node.js / TypeScript", "WebSockets, REST", "MongoDB / Atlas", "Auth (JWT, OAuth)", "Linux, systemd, SSH", "Protocol test automation", "Python", "Java"],
-    [P.aether([A.netcode, A.scale, A.testing, A.devops]), P.dash, P.node, P.security]],
+    ["Node.js / TypeScript", "WebSockets, REST", "MongoDB / Atlas", "Auth (JWT, OAuth)", "Linux, systemd, SSH", "Protocol test automation", "Python", "Java", "Elasticsearch / OpenSearch"],
+    [P.aether([A.netcode, A.scale, A.testing, A.devops]), P.patchNotes, P.iam, P.dash, P.node, P.security]],
   ["gamedev", "Game Developer",
     "Game developer who built and operates a live browser MMORPG solo: Gunz-style movement, Tibia-style progression, custom netcode, 3D asset pipeline, and a playerbase-ready deploy. Fluent in game math, prediction, and performance work.",
     ["three.js / WebGL", "Game netcode (prediction/reconciliation)", "TypeScript", "C++ / OpenGL", "C#", "Blender automation", "Game AI (state machines)", "Performance profiling"],
@@ -135,27 +210,27 @@ const ROLES = [
   ["qa", "QA / Test Automation Engineer",
     "QA-minded engineer who treats tests as the product's immune system: JUnit suites in coursework, and in production a self-built 16-assertion protocol bot that gates every deploy of a live game — it has caught world-breaking regressions twice.",
     ["JUnit / Java", "Test automation (Node bots)", "Puppeteer headless verification", "CI gating", "Boundary & regression testing", "Bug root-cause analysis", "Git"],
-    [P.qa, P.aether([A.testing, "Built headless visual-verification tools (screenshot capture, pixel checks, GLB render loops) so changes are proven, not assumed."]), P.security]],
+    [P.qa, P.aether([A.testing, "Built headless visual-verification tools (screenshot capture, pixel checks, GLB render loops) so changes are proven, not assumed."]), P.evalArena]],
   ["ai", "AI Engineer (Applied LLM)",
     "Applied-AI engineer, expert with Claude and agentic workflows: designed LLM pipelines that generate schema-validated product content, NPC minds with retrieval memory, and verification harnesses that keep AI output honest. Equally strong writing every line by hand.",
-    ["LLM APIs (Anthropic, Hugging Face)", "Agent & tool design (Claude expert)", "Prompt engineering", "Schema-validated generation (zod)", "Python + Jupyter, RL basics", "TypeScript/Node", "Embeddings & retrieval"],
-    [P.aether([A.ai, "Designed verification-first AI workflows: screenshot loops, protocol bots, and render checks that let AI-built features ship at production quality.", A.testing]), P.ml]],
+    ["LLM APIs (Anthropic, Hugging Face)", "Agent & tool design (Claude expert)", "Prompt engineering", "Schema-validated generation (zod)", "Python + Jupyter, RL basics", "TypeScript/Node", "Embeddings & retrieval", "Anthropic + OpenAI SDKs", "LLM evaluation", "Vector search (Qdrant)"],
+    [P.aether([A.ai, "Designed verification-first AI workflows: screenshot loops, protocol bots, and render checks that let AI-built features ship at production quality.", A.testing]), P.evalArena]],
   ["frontend", "Frontend Developer",
     "Frontend developer who renders worlds: three.js/WebGL first-person client, responsive HUD, mobile touch controls, and PWA install — plus classic Angular SPA work. Obsessive about what users actually see (headless screenshot verification on every visual change).",
     ["JavaScript/TypeScript", "three.js / WebGL / Canvas", "Angular", "Responsive + mobile touch UI", "PWA", "CSS", "Web Audio / Speech APIs"],
     [P.aether([A.frontend, A.graphics, A.voice]), P.mean, P.games, P.client]],
   ["devops", "DevOps / Cloud Engineer (Junior)",
     "Engineer who owns his own production: Linux droplet, systemd services, git-driven deploys behind an automated smoke-test gate, MongoDB Atlas, TLS/DNS — uptime for a live multiplayer game with real users.",
-    ["Linux (Ubuntu), systemd, SSH", "Deploy pipelines (git + gates)", "MongoDB Atlas ops", "DNS / TLS", "Node.js services", "Monitoring & logs", "Bash / PowerShell"],
-    [P.aether([A.devops, A.testing, "Diagnosed production incidents end to end: GPU-memory crashes on iOS, cache poisoning after deploys, DNS/SRV failures — each fixed with a permanent guard."]), P.security]],
+    ["Linux (Ubuntu), systemd, SSH", "Deploy pipelines (git + gates)", "MongoDB Atlas ops", "DNS / TLS", "Node.js services", "Monitoring & logs", "Bash / PowerShell", "Terraform", "AWS Lambda / S3 / IAM (LocalStack, moto)", "Docker"],
+    [P.aether([A.devops, "Diagnosed production incidents end to end: GPU-memory crashes on iOS, cache poisoning after deploys, DNS/SRV failures — each fixed with a permanent guard."]), P.iam, P.terremoto]],
   ["data", "Database / Data Engineer (Junior)",
-    "Engineer comfortable across the data layer: MongoDB modeling for a live game (characters, economy, content), reusable Python CRUD modules, and dashboarding — with C++ data-structure fundamentals underneath.",
-    ["MongoDB / Atlas", "Python (CRUD, Dash)", "Data modeling", "SQL basics", "Node.js", "C++ data structures", "JSON schema validation"],
-    [P.dash, P.aether(["Modeled game persistence in MongoDB Atlas: characters, inventories, quests, generated content — with atomic-write file fallback and cloud hydration on boot.", A.scale]), P.dsa, P.echo]],
+    "Data engineer who builds pipelines and proves their numbers: Delta Lake medallion tables on Spark, Spark over a real month of Lichess games, BigQuery SQL over GH Archive tested on DuckDB, and MongoDB modeling for a live game. Every result is checked against an independent recount.",
+    ["MongoDB / Atlas", "Python", "Data modeling", "Apache Spark", "Delta Lake", "BigQuery SQL / DuckDB"],
+    [P.lakehouse, P.chess, P.archaeology, P.aether(["Modeled game persistence in MongoDB Atlas: characters, inventories, quests, generated content — with atomic-write file fallback and cloud hydration on boot."])]],
   ["junior", "Software Engineer",
     "CS graduate who ships: built and operates a live multiplayer 3D game solo (client, server, database, deploy), on top of solid C++/Java/Python fundamentals. Expert with AI coding tools — and provably strong without them.",
     ["TypeScript/JavaScript, Node.js", "C++, Java, Python, C#", "MongoDB, REST, WebSockets", "three.js / OpenGL", "JUnit + test automation", "Linux, Git", "AI-augmented engineering (Claude expert)"],
-    [P.aether([A.netcode, A.ai, A.testing, A.devops]), P.mean, P.dsa, P.qa]],
+    [P.aether([A.netcode, A.ai, A.testing, A.devops]), P.evalArena, P.iam, P.mean, P.dsa, P.qa]],
 ];
 
 // ---------- template ----------
