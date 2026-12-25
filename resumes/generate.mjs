@@ -7,7 +7,7 @@ const CONTACT = {
   email: "lukas.brkovicleighton@snhu.edu",
   phone: "+56 9 4226 3037",
   github: "github.com/LukasCS",
-  linkedin: "linkedin.com/in/lukas-brkovic-99357b278",
+  linkedin: "linkedin.com/in/lukas-brkovic",
   site: "aetherseed.duckdns.org",
   line: "Chilean national · open to relocation to the USA · immediately available",
 };
@@ -254,8 +254,37 @@ const ROLES = [
     [P.aether([A.netcode, A.ai, A.testing, A.devops]), P.evalArena, P.iam, P.mean, P.dsa, P.qa]],
 ];
 
+// ---------- print fit ----------
+// The longer resumes get a denser print layout so they stay on one page, on Letter and on A4.
+// page: page margin (in) · text: body text size (pt, never below 9) · line: line height · gap: multiplier for the vertical spacing.
+const PRINT_FIT = {
+  frontend: { page: 0.5, text: 10, line: 1.42, gap: 0.85 },
+  gamedev: { page: 0.5, text: 10, line: 1.45, gap: 0.95 },
+  fullstack: { page: 0.5, text: 9.5, line: 1.34, gap: 0.7 },
+  backend: { page: 0.45, text: 9.2, line: 1.28, gap: 0.55 },
+  junior: { page: 0.4, text: 9.1, line: 1.25, gap: 0.45 },
+};
+const printFit = ({ page, text, line, gap }) => {
+  const g = (px) => `${+(px * gap).toFixed(2)}px`;
+  return `
+  @page{margin:${page}in}
+  @media print{
+    body{line-height:${line}}
+    .sum,li,.foot,p[style]{font-size:${text}pt !important}
+    .proj .t{font-size:${text + 0.6}pt}
+    .contact,.proj .s,.skills span{font-size:9pt}
+    .contact{padding-bottom:${g(8)};margin-bottom:${g(10)}}
+    h2{margin:${g(12)} 0 ${g(5)}}
+    .skills span{padding:0 6px;margin:${g(2)} 3px ${g(2)} 0}
+    .proj{margin:${g(7)} 0}
+    ul{margin-top:${g(3)}}
+    li{margin:${g(2.5)} 0}
+    .foot{margin-top:0}
+  }`;
+};
+
 // ---------- template ----------
-const page = (roleTitle, summary, skills, projects) => `<!DOCTYPE html>
+const page = (roleTitle, summary, skills, projects, fit) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>${CONTACT.name} — ${roleTitle}</title>
 <style>
@@ -275,7 +304,7 @@ const page = (roleTitle, summary, skills, projects) => `<!DOCTYPE html>
   ul{margin:3px 0 0 17px}
   li{margin:2.5px 0;font-size:10.1pt}
   .foot{margin-top:10px;font-size:9.3pt;color:#4a5468}
-  @media print{body{margin:0;padding:0}}
+  @media print{body{margin:0;padding:0}}${fit ? printFit(fit) : ""}
 </style></head><body>
 <h1>${CONTACT.name}</h1>
 <div class="role">${roleTitle}</div>
@@ -291,7 +320,7 @@ ${projects.map(p => `<div class="proj"><div class="t">${p.title}</div><div class
 </body></html>`;
 
 for (const [file, title, summary, skills, projects] of ROLES) {
-  fs.writeFileSync(`resume-${file}.html`, page(title, summary, skills, projects));
+  fs.writeFileSync(`resume-${file}.html`, page(title, summary, skills, projects, PRINT_FIT[file]));
   console.log(`resume-${file}.html`);
 }
 console.log("done — open any file and Ctrl+P to save as PDF");
