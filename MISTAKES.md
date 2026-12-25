@@ -13,6 +13,7 @@ Newest first. Each entry: what happened, why, and the rule that prevents it.
 
 ## 2026-12-24: the first phone-width measurement missed pages
 - What happened: only the first page of each project was measured, so `cielo` and `patch-notes-search/sources.html` and
-  the sub-pages of four projects were found only in a second pass.
+  the sub-pages of four projects were found only in a second pass, and `one-query-world` (it starts a database in the browser) only in a third.
 - Why: sub-pages were not followed, and `cielo` loads its data after the page itself, so an early measurement was too small.
-- Rule: follow the links inside each project and wait at least 2.5 seconds before measuring the width.
+- Rule: follow the links inside each project and wait until the page has loaded its data (9 seconds is
+  enough for all of them) before measuring the width.
