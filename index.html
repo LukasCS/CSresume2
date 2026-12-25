@@ -132,8 +132,8 @@ footer .big span{background:var(--grad);-webkit-background-clip:text;background-
   </div>
   <div class="btns">
     <a class="btn primary" href="https://aetherseed.duckdns.org" target="_blank">▶ Play my live MMORPG</a>
-    <a class="btn" href="https://github.com/LukasCS" target="_blank">GitHub — 95 public repos</a>
-    <a class="btn" href="https://www.linkedin.com/in/lukas-brkovic-99357b278" target="_blank">LinkedIn</a>
+    <a class="btn" href="https://github.com/LukasCS" target="_blank">GitHub — 117 public repos</a>
+    <a class="btn" href="https://www.linkedin.com/in/lukas-brkovic" target="_blank">LinkedIn</a>
     <a class="btn" href="#resumes">Resumes ↓</a>
   </div>
   <div class="scrolldn">▼ scroll — the background is a live 3D world, hand-coded, zero libraries</div>
@@ -233,7 +233,7 @@ footer .big span{background:var(--grad);-webkit-background-clip:text;background-
 <footer>
   <div class="wrap">
     <div class="big">Let’s build something <span>ridiculous</span> together.</div>
-    <p>lukas.brkovicleighton@snhu.edu · <a href="tel:+56942263037">+56 9 4226 3037</a> · <a href="https://github.com/LukasCS">github.com/LukasCS</a> · <a href="https://www.linkedin.com/in/lukas-brkovic-99357b278">LinkedIn</a></p>
+    <p>lukas.brkovicleighton@snhu.edu · <a href="tel:+56942263037">+56 9 4226 3037</a> · <a href="https://github.com/LukasCS">github.com/LukasCS</a> · <a href="https://www.linkedin.com/in/lukas-brkovic">LinkedIn</a></p>
     <p style="margin-top:10px;font-size:12.5px">Chilean 🇨🇱 · relocating to the USA · immediately available · this page: hand-written HTML/CSS/JS, zero frameworks — view source.</p>
   </div>
 </footer>
@@ -327,8 +327,9 @@ function show(i) { shots[cur].classList.remove("on"); dots.children[cur].classLi
 
 /* ================= repos ================= */
 const LC = { PowerShell:"#012456", Cuda:"#3A4E3A", TypeScript:"#3178c6", JavaScript:"#f1e05a", "C++":"#f34b7d", Java:"#b07219", HTML:"#e34c26", "C#":"#178600", "Jupyter Notebook":"#DA5B0B", Python:"#3572A5" };
+// norepo: the GitHub repository is private, so the card has no link to it (visitors would get a 404)
 const repos = [
-  { n:"aetherseed", d:"The flagship: live 3D browser MMORPG — authoritative server, prediction netcode, AI content pipeline, CI test bots. Playable at aetherseed.duckdns.org.", l:"TypeScript", v:"private", live:"https://aetherseed.duckdns.org" },
+  { n:"aetherseed", d:"The flagship: live 3D browser MMORPG — authoritative server, prediction netcode, AI content pipeline, CI test bots. Playable at aetherseed.duckdns.org.", l:"TypeScript", v:"private", live:"https://aetherseed.duckdns.org", norepo:true },
   { n:"showcase", d:"The hub of the Found Skills projects: one page per project with its live demo, its checks and its screenshots.", l:"TypeScript", v:"public", live:"https://lukascs.github.io/showcase/" },
   { n:"tinydreamer", d:"A diffusion model trained from scratch on an RTX 5090 that draws 32x32 pixel-art monsters; 0 copies of its 50,000 training pictures.", l:"Python", v:"public", live:"https://lukascs.github.io/tinydreamer/" },
   { n:"chileno-lm", d:"LoRA fine-tune of Qwen2.5-1.5B that rewrites neutral Spanish as Chilean Spanish; chrF 45.1 to 83.7 on 83 held-out sentences.", l:"Python", v:"public", live:"https://lukascs.github.io/chileno-lm/" },
@@ -352,7 +353,7 @@ const repos = [
   { n:"CS-340-14580-M01-Client-Server-Development", d:"Client/server dashboard — Python, MongoDB CRUD module, Dash visualizations (CS-340).", l:"Python", v:"public" },
   { n:"echo-scroll", d:"File-based produce tracker in C++ — std::map O(log n) lookups, auto-backups, validated menu UI for 500+ items.", l:"C++", v:"public" },
   { n:"task-manager-node-app", d:"Node.js task manager with database integration.", l:"JavaScript", v:"public" },
-  { n:"AbogadosChile", d:"Real client work: website for a Chilean law firm.", l:"JavaScript", v:"private" },
+  { n:"AbogadosChile", d:"Real client work: website for a Chilean law firm.", l:"JavaScript", v:"private", norepo:true },
   { n:"chordlift", d:"Open any song → ChordLift transcribes the lyrics (Whisper AI, word-level timestamps) and detects the chords, then places each chord right above the word being sung when it hits — Ultimate-Guitar style. Free forever. Runs entirely on your own computer.", l:"HTML", v:"public" },
   { n:"arkanoid-portfolio", d:"Arkanoid clone in vanilla JavaScript — canvas game loop, collision, levels.", l:"JavaScript", v:"public" },
   { n:"Dog-Quest-Adventures", d:"C# adventure game project.", l:"C#", v:"public" },
@@ -364,11 +365,11 @@ const repos = [
   { n:"CursorDefault", d:"Tooling defaults & config.", l:"HTML", v:"public" },
   { n:"homeworkbook1", d:"Coursework sandbox (StackBlitz).", l:"HTML", v:"public" },
   { n:"homewowrkss1", d:"Coursework sandbox.", l:"HTML", v:"public" },
-  { n:"homeworkbook", d:"Coursework sandbox (StackBlitz).", l:"HTML", v:"private" },
+  { n:"homeworkbook", d:"Coursework sandbox (StackBlitz).", l:"HTML", v:"private", norepo:true },
 ];
 document.getElementById("repos").innerHTML = repos.map(r => `
   <div class="card reveal">
-    <h4><a href="https://github.com/LukasCS/${r.n}" target="_blank">${r.n}</a></h4>
+    <h4>${r.norepo ? r.n : `<a href="https://github.com/LukasCS/${r.n}" target="_blank">${r.n}</a>`}</h4>
     <p>${r.d}</p>
     <div class="meta">
       <span class="lang" style="--lc:${LC[r.l] ?? "#8b5cf6"}">${r.l}</span>
